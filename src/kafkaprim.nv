@@ -73,15 +73,9 @@ fn truncated(c: KafkaCursor, width: Int, field: Str) -> kafkaerror.KafkaFault
 // rather than at every read site; `width` is two or four.
 fn signed_at(c: KafkaCursor, width: Int) -> Int
     if width == 2
-        let raw = bytes.u16_be_at(c.buf, c.offset) ?? 0
-        if raw >= 32768
-            return raw - 65536
-        raw
+        bits.sign_extend(bytes.u16_be_at(c.buf, c.offset) ?? 0, 16)
     else
-        let raw = bytes.u32_be_at(c.buf, c.offset) ?? 0
-        if raw >= 2147483648
-            return raw - 4294967296
-        raw
+        bits.sign_extend(bytes.u32_be_at(c.buf, c.offset) ?? 0, 32)
 
 // A length or element count, in the cursor's spelling.
 //

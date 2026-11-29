@@ -1,6 +1,6 @@
 [package]
 name        = "kafka-codec-nv"
-version     = "0.1.0"
+version     = "0.1.1"
 description = "The Apache Kafka wire protocol as a codec that performs nothing: request and response encodings by API key and version for the eleven APIs a client needs to produce, fetch and belong to a consumer group, the KIP-482 flexible spelling with compact strings and tagged fields, v2 record batches with CRC-32C and a compression codec handed in as a value, and size-prefixed framing over a correlation table.  No socket."
 license     = "Apache-2.0"
 
@@ -43,7 +43,7 @@ category    = "networking"
 tags        = ["kafka", "wire-protocol", "record-batch", "kip-482", "varint", "crc32c", "codec", "sans-io", "native-port"]
 repository  = "https://github.com/novolang/kafka-codec-nv"
 maintainers = ["novo-lang"]
-novo        = ">= 0.23.0"
+novo        = ">= 0.26.3"
 
 # A library: no `main`, so `novo pkg build` type-checks and
 # effect-checks every module under `src/` and writes no binary.

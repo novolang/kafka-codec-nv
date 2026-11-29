@@ -5,6 +5,14 @@ All notable changes to kafka-codec-nv are recorded here. The format is
 package follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 with the pre-1.0 rule that a breaking change bumps the MINOR number.
 
+## 0.1.1 — 2026-11-29
+
+### Changed
+
+- The sign fold of a two-byte or four-byte count in `kafkaprim` calls `bits.sign_extend` where it subtracted 65536 or 4294967296 by hand. No signature and no answer changed.
+
+This release requires novo 0.26.3 or later.
+
 ## 0.1.0 — 2026-11-03
 
 ### Fixed
