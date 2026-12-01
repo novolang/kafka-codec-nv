@@ -5,6 +5,12 @@ All notable changes to kafka-codec-nv are recorded here. The format is
 package follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 with the pre-1.0 rule that a breaking change bumps the MINOR number.
 
+## 0.1.2 — 2026-12-02
+
+### Changed
+
+- The dependency range of crc-nv is `^0.2.0`.  `kafkarecords` calls `crc.crc32c()`, which crc-nv 0.2.0 keeps, and the CRC-32C of `123456789` is 3808858755 before and after, pinned by `tests/kafka_codec_edge_tests.nv`.  No signature and no answer changes.
+
 ## 0.1.1 — 2026-11-29
 
 ### Changed

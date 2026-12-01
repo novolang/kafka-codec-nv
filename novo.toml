@@ -1,6 +1,6 @@
 [package]
 name        = "kafka-codec-nv"
-version     = "0.1.1"
+version     = "0.1.2"
 description = "The Apache Kafka wire protocol as a codec that performs nothing: request and response encodings by API key and version for the eleven APIs a client needs to produce, fetch and belong to a consumer group, the KIP-482 flexible spelling with compact strings and tagged fields, v2 record batches with CRC-32C and a compression codec handed in as a value, and size-prefixed framing over a correlation table.  No socket."
 license     = "Apache-2.0"
 
@@ -55,11 +55,11 @@ novo        = ">= 0.26.3"
 # crc-nv, for one field, and it is not optional: a v2 record batch
 # carries a CRC-32C — the Castagnoli polynomial, not the CRC-32 of zip
 # and PNG — over everything after the checksum field, and a broker
-# refuses a produce request whose batch does not match.  crc-nv 0.1.4
+# refuses a produce request whose batch does not match.  crc-nv 0.2.0
 # publishes CRC-32C under its own name and keeps the running state in
 # an `Int`, so a batch assembled in pieces is checksummed in the same
 # pieces rather than being copied flat first.  Declaring the dependency
 # is what keeps a second CRC table out of this package;
 # `kafkarecords.batch_crc` and `kafkarecords.verify_crc` are the two
 # call sites.  crc-nv is `core`, so the layer rule holds.
-crc-nv = "^0.1"
+crc-nv = "^0.2.0"
